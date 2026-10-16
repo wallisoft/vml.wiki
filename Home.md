@@ -1,8 +1,10 @@
 # Visualised tutorials
 
-Step-by-step guides to building apps with Visualised. Each one does a single job from start to finish, with everything you need to copy, and a check at the end that it worked. Every example has been run on the real engine, on the desktop and on the web.
+Step-by-step guides to building apps with Visualised. Each one does a single job from start to finish, with everything you need to copy, and a check at the end that it worked. Every example has been run on the real engine.
 
 New to Visualised? Start with **[How To Build Your First Visualised App](How-To-Build-Your-First-Visualised-App)**.
+
+Looking something up? The **[Reference](Reference)** lists every [control](Reference-Controls), every [`Vml()` command](Reference-Commands) and the [command line](Reference-Command-Line). In the designer, **F1** opens the entry for the selected control.
 
 ## Getting started
 

@@ -1,4 +1,4 @@
-**[Tutorials](Home)**
+**[Tutorials](Home)** · **[Reference](Reference)**
 
 **Getting started**
 - [Your first app](How-To-Build-Your-First-Visualised-App)
@@ -15,3 +15,8 @@
 
 **Connecting**
 - [Encrypted links](How-To-Link-Two-Apps-with-Encrypted-Messages)
+
+**Reference**
+- [Controls](Reference-Controls)
+- [Commands](Reference-Commands)
+- [Command line](Reference-Command-Line)
