@@ -1,10 +1,10 @@
 # Controls reference
 
-Every control in Visualised 1.0.1, with its properties and events. Generated from the engine itself (`tools/make_reference.py`).
+Every control in Visualised 1.13.1, with its properties and events. Generated from the engine itself (`tools/make_reference.py`).
 
 Set a property in the form (`Background=#FFFFFF`) or from a script (`Vml("SetProperty", "btnGo", "Background", "#FFFFFF")`); read it with `GetProperty`. An event's value is the script to run (`OnClick=SaveIt`).
 
-**Controls:** [Border](#border) · [Button](#button) · [Canvas](#canvas) · [CheckBox](#checkbox) · [ComboBox](#combobox) · [ContextMenu](#contextmenu) · [DataGrid](#datagrid) · [DockPanel](#dockpanel) · [Frame](#frame) · [Grid](#grid) · [Image](#image) · [ListBox](#listbox) · [MenuItem](#menuitem) · [MenuTheme](#menutheme) · [ProgressBar](#progressbar) · [RadioButton](#radiobutton) · [Rectangle](#rectangle) · [ScrollViewer](#scrollviewer) · [Slider](#slider) · [Splitter](#splitter) · [StackPanel](#stackpanel) · [TextBlock](#textblock) · [TextBox](#textbox) · [Timer](#timer) · [TinyMenu](#tinymenu) · [TreeView](#treeview) · [Window](#window)
+**Controls:** [AutoCompleteBox](#autocompletebox) · [Border](#border) · [Button](#button) · [Calendar](#calendar) · [Canvas](#canvas) · [CheckBox](#checkbox) · [CodeEditor](#codeeditor) · [ColorPicker](#colorpicker) · [ComboBox](#combobox) · [ContextMenu](#contextmenu) · [DataGrid](#datagrid) · [DatePicker](#datepicker) · [DockPanel](#dockpanel) · [Frame](#frame) · [Grid](#grid) · [HyperlinkButton](#hyperlinkbutton) · [Image](#image) · [ListBox](#listbox) · [MarkdownEditor](#markdowneditor) · [MarkdownView](#markdownview) · [MenuItem](#menuitem) · [MenuTheme](#menutheme) · [NumberBox](#numberbox) · [ProgressBar](#progressbar) · [RadioButton](#radiobutton) · [Rectangle](#rectangle) · [ScrollViewer](#scrollviewer) · [Slider](#slider) · [Splitter](#splitter) · [StackPanel](#stackpanel) · [StatusBar](#statusbar) · [TabPage](#tabpage) · [TabStrip](#tabstrip) · [TextBlock](#textblock) · [TextBox](#textbox) · [TimePicker](#timepicker) · [Timer](#timer) · [TinyMenu](#tinymenu) · [ToggleButton](#togglebutton) · [ToggleSwitch](#toggleswitch) · [Toolbar](#toolbar) · [TreeView](#treeview) · [Window](#window)
 
 ## Every control
 
@@ -12,22 +12,22 @@ Most controls have these as well as their own.
 
 | Property | Kind | What it does |
 |---|---|---|
-| `Background` | colour | the track behind it |
-| `BorderBrush` | colour | an edge round the window |
+| `Background` | colour | Its background colour. |
+| `BorderBrush` | colour | Its edge's colour. |
 | `BorderThickness` | thickness | Its edge's width: one number, or left,top,right,bottom. |
-| `Class` | text | shared @Style names (vml/styles.py) |
+| `Class` | text | The names of shared @Style styles it takes, space-separated. |
 | `CornerRadius` | number | How rounded its corners are, in pixels. |
-| `Foreground` | colour | the bar |
+| `Foreground` | colour | Its text colour. |
 | `GradientDirection` | choice (Down, Right, Diagonal, Up, Left) | Which way GradientTo runs. |
-| `GradientTo` | colour | Background fades into this |
-| `HoverBackground` | colour | with the pointer over it |
+| `GradientTo` | colour | A second colour its background fades into. |
+| `HoverBackground` | colour | Its background colour under the pointer. |
 | `HoverForeground` | colour | Its text colour under the pointer. |
-| `Opacity` | number (slider) (0 to 100) | 100 solid .. 0 see-through |
-| `Shadow` | number (slider) (0 to 10) | 0 none .. 10 floating |
-| `ShadowColour` | colour | black unless said |
+| `Opacity` | number (slider) (0 to 100) | 100 is solid, 0 is see-through. |
+| `Shadow` | number (slider) (0 to 10) | 0 is none, 10 looks like it's floating. |
+| `ShadowColour` | colour | The shadow's colour (black unless you say). |
 | `ShadowStyle` | choice (Soft, 3D, Glow) | Soft (the default), 3D (a solid edge below, as if raised) or Glow (light all round). |
-| `Style` | text | CSS for this control alone |
-| `IsEnabled` | true/false | false stops it Default `true`. |
+| `Style` | text | CSS for this control alone. |
+| `IsEnabled` | true/false | False greys it out and stops it taking clicks or typing. Default `true`. |
 | `IsVisible` | true/false | Shown, or hidden. Default `true`. |
 | `ToolTip` | text | Text shown when the pointer rests on it. |
 | `Height` | number | Its height, in pixels. |
@@ -42,6 +42,28 @@ Most controls have these as well as their own.
 | `FontFamily` | text | The typeface. |
 | `FontSize` | number | Text size, in pixels. |
 | `FontWeight` | choice (Thin, ExtraLight, Light, Normal, Medium, SemiBold, Bold, ExtraBold, Black) | How bold the text is. |
+
+## AutoCompleteBox
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Items` | list | What it suggests, comma-separated. |
+| `Text` | text | The text shown (or typed, in a TextBox). |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+| `Watermark` | text | Grey hint text, shown while the box is empty. |
+
+**Events:** `TextChanged`, `ValueChanged`
 
 ## Border
 
@@ -88,6 +110,28 @@ Has the properties [every control](#every-control) has.
 
 **Events:** `OnClick`, `OnGotFocus`, `OnKeyDown`, `OnKeyUp`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
 
+## Calendar
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Maximum` | text | The latest day it allows, year-month-day. |
+| `Minimum` | text | The earliest day it allows, year-month-day. |
+| `Value` | text | The day chosen, year-month-day: 2026-10-16 (empty: today). |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
+
 ## Canvas
 
 *Containers* · holds other controls
@@ -132,6 +176,51 @@ Has the properties [every control](#every-control) has.
 
 **Events:** `OnChecked`, `OnClick`, `OnGotFocus`, `OnKeyDown`, `OnKeyUp`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
 
+## CodeEditor
+
+*Common*
+
+Has the properties [every control](#every-control) has, or most of them.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Breakpoints` | text | The lines with a breakpoint, "3, 12": a click in the margin sets or clears one. |
+| `CurrentLine` | number | A line to show in yellow (where a script is stopped), 0 for none. Default `0`. |
+| `IsReadOnly` | true/false | Can be read and selected, but not changed. Default `false`. |
+| `ObjectModel` | text |  |
+| `Language` | choice (Lua, VB, Python, Shell, CSharp) | What it's coloured as: Lua, Python, Shell or CSharp. Default `Lua`. |
+| `Text` | text | The code in it. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `BreakpointsChanged`, `TextChanged`
+
+## ColorPicker
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Value` | colour | The colour chosen: #4F46E5. Default `#4F46E5`. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
+
 ## ComboBox
 
 *Common*
@@ -142,11 +231,12 @@ Has the properties [every control](#every-control) has.
 |---|---|---|
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
+| `ItemTrigger` | choice (DoubleClick, Click) | When an item's own script fires. Default `DoubleClick`. |
 | `Items` | list | Its list, comma-separated: Items=Red,Green,Blue. |
 | `SelectedIndex` | number | Which item is chosen, from 0 (-1: none). |
 | `SelectedItem` | text | The chosen item (a DataGrid: its row, as JSON). |
-| `Database` | text | which opened database it asks; empty = the main one |
-| `ItemsSource` | text | a query (or a script) that fills the control: see vml/data.py |
+| `Database` | text | Which opened database it asks; empty = the main one. |
+| `ItemsSource` | text | A query (or a script) that fills the control: see vml/data.py. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
 | `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
@@ -178,14 +268,17 @@ Has the properties [every control](#every-control) has.
 |---|---|---|
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
+| `SelectAll` | text |  |
+| `SelectionMode` | choice (Single, Extended) |  Default `Single`. |
 | `Columns` | list | Its column headings, comma-separated. |
 | `Items` | list | Its list, comma-separated: Items=Red,Green,Blue. |
 | `RowCount` | number | How many rows it has (read only). |
 | `SelectedIndex` | number | Which item is chosen, from 0 (-1: none). |
+| `SelectedIndices` | text |  |
 | `SelectedItem` | text | The chosen item (a DataGrid: its row, as JSON). |
 | `SelectedValue` | text | The chosen row's value. |
-| `Database` | text | which opened database it asks; empty = the main one |
-| `ItemsSource` | text | a query (or a script) that fills the control: see vml/data.py |
+| `Database` | text | Which opened database it asks; empty = the main one. |
+| `ItemsSource` | text | A query (or a script) that fills the control: see vml/data.py. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
 | `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
@@ -196,6 +289,28 @@ Has the properties [every control](#every-control) has.
 | `Grid.RowSpan` | number | How many Grid rows it spans. |
 
 **Events:** `OnContextMenu`, `OnDoubleClick`, `OnKeyDown`, `OnKeyUp`, `SelectionChanged`
+
+## DatePicker
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Maximum` | text | The latest date it allows, year-month-day. |
+| `Minimum` | text | The earliest date it allows, year-month-day. |
+| `Value` | text | The date chosen, year-month-day: 2026-10-16 (empty: today). |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
 
 ## DockPanel
 
@@ -264,6 +379,27 @@ Has the properties [every control](#every-control) has.
 
 **Events:** `OnGotFocus`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
 
+## HyperlinkButton
+
+*Common*
+
+Has the properties [every control](#every-control) has, or most of them.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Content` | text | What a button or check box says. |
+| `NavigateUri` | text | The web page it opens (empty: it only runs OnClick). |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `OnClick`
+
 ## Image
 
 *Common*
@@ -298,11 +434,12 @@ Has the properties [every control](#every-control) has.
 | `AlternatingRows` | true/false | Every other row shaded, for easier reading. |
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
+| `ItemTrigger` | choice (DoubleClick, Click) | When an item's own script fires. Default `DoubleClick`. |
 | `Items` | list | Its list, comma-separated: Items=Red,Green,Blue. |
 | `SelectedIndex` | number | Which item is chosen, from 0 (-1: none). |
 | `SelectedItem` | text | The chosen item (a DataGrid: its row, as JSON). |
-| `Database` | text | which opened database it asks; empty = the main one |
-| `ItemsSource` | text | a query (or a script) that fills the control: see vml/data.py |
+| `Database` | text | Which opened database it asks; empty = the main one. |
+| `ItemsSource` | text | A query (or a script) that fills the control: see vml/data.py. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
 | `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
@@ -313,6 +450,46 @@ Has the properties [every control](#every-control) has.
 | `Grid.RowSpan` | number | How many Grid rows it spans. |
 
 **Events:** `OnContextMenu`, `OnDoubleClick`, `OnKeyDown`, `OnKeyUp`, `SelectionChanged`
+
+## MarkdownEditor
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `ShowPreview` | true/false | How the Markdown looks, shown beside it as you type. Default `true`. |
+| `Text` | text | The Markdown written in it. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `TextChanged`
+
+## MarkdownView
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Source` | text | Where its Markdown comes from instead: a file, a web address, or help:Page for a page of Visualised's help. Links in it open in place. |
+| `Text` | text | The Markdown it shows. In a form, write \\n for a new line. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
 
 ## MenuItem
 
@@ -340,6 +517,30 @@ Has the properties [every control](#every-control) has, or most of them.
 | `PopupBackground` | colour | The background of the menus that drop down. |
 | `PopupBorder` | colour | The edge of the menus that drop down. |
 
+## NumberBox
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Decimals` | number | Places after the point (0: whole numbers). Default `0`. |
+| `Maximum` | number | The highest its value can be. Default `100`. |
+| `Minimum` | number | The lowest its value can be. Default `0`. |
+| `Step` | number | How much each arrow adds or takes away. Default `1`. |
+| `Value` | number | The number shown. Default `0`. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
+
 ## ProgressBar
 
 *Common*
@@ -350,10 +551,10 @@ Has the properties [every control](#every-control) has.
 |---|---|---|
 | `BarStyle` | choice (Solid, Blocks, Thin) | How the bar is drawn. Default `Solid`. |
 | `Orientation` | choice (Horizontal, Vertical) | Vertical or Horizontal. Default `Horizontal`. |
-| `ShowText` | true/false | the percentage, written on the bar |
+| `ShowText` | true/false | The percentage, written on the bar. |
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
-| `IsIndeterminate` | true/false | busy, for work of unknown length |
+| `IsIndeterminate` | true/false | Busy, for work of unknown length. |
 | `Maximum` | number | The highest its value can be. Default `100`. |
 | `Minimum` | number | The lowest its value can be. Default `0`. |
 | `Value` | number | Its value. Default `0`. |
@@ -472,8 +673,8 @@ Has the properties [every control](#every-control) has.
 | `Thickness` | number | How wide the bar is, in pixels. |
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
-| `MinSize` | number | the smallest either side may become (60) |
-| `Target` | text | the pane it resizes; empty = the one docked just before it |
+| `MinSize` | number | The smallest either side may become (60) |
+| `Target` | text | The pane it resizes; empty = the one docked just before it. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
 | `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
@@ -508,6 +709,73 @@ Has the properties [every control](#every-control) has.
 | `Grid.RowSpan` | number | How many Grid rows it spans. |
 
 **Events:** `OnGotFocus`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
+
+## StatusBar
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Panels` | text |  Default `Ready`. |
+| `Text` | text | The text shown (or typed, in a TextBox). |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `OnGotFocus`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
+
+## TabPage
+
+*Containers* · holds other controls
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Header` | text | The heading text. |
+| `SameAs` | text |  |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `OnGotFocus`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`
+
+## TabStrip
+
+*Containers* · holds other controls
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Accent` | colour | The app's colour for selections and highlights (not the computer's) |
+| `SelectedIndex` | number | Which item is chosen, from 0 (-1: none). Default `0`. |
+| `TabOrientation` | choice (Horizontal, Vertical) |  Default `Horizontal`. |
+| `TabPlacement` | choice (Top, Bottom, Left, Right) |  Default `Top`. |
+| `TabStyle` | choice (Underline, Folder) |  Default `Underline`. |
+| `TabWidth` | number |  Default `120`. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `SelectionChanged`
 
 ## TextBlock
 
@@ -545,7 +813,7 @@ Has the properties [every control](#every-control) has.
 | `AcceptsReturn` | true/false | A box of several lines: Enter starts a new line. |
 | `Focusable` | true/false | Can take the keyboard. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
-| `IsPassword` | true/false | dots instead of what is typed |
+| `IsPassword` | true/false | Dots instead of what is typed. |
 | `IsReadOnly` | true/false | Can be read and selected, but not changed. |
 | `Text` | text | The text shown (or typed, in a TextBox). |
 | `Watermark` | text | Grey hint text, shown while the box is empty. |
@@ -562,6 +830,26 @@ Has the properties [every control](#every-control) has.
 
 **Events:** `OnGotFocus`, `OnKeyDown`, `OnKeyUp`, `OnLostFocus`, `OnPointerMoved`, `OnPointerPressed`, `OnPointerReleased`, `TextChanged`
 
+## TimePicker
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Value` | text | The time chosen, 24-hour: 14:30. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
+
 ## Timer
 
 *Common*
@@ -571,7 +859,7 @@ Has the properties [every control](#every-control) has, or most of them.
 | Property | Kind | What it does |
 |---|---|---|
 | `Focusable` | true/false | Can take the keyboard. |
-| `Interval` | number | milliseconds between ticks Default `1000`. |
+| `Interval` | number | Milliseconds between ticks. Default `1000`. |
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
@@ -604,6 +892,69 @@ Has the properties [every control](#every-control) has.
 | `Grid.Row` | number | Its row in a Grid, from 0. |
 | `Grid.RowSpan` | number | How many Grid rows it spans. |
 
+## ToggleButton
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Content` | text | What a button or check box says. |
+| `IsChecked` | true/false | Ticked, or not. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `OnClick`, `ValueChanged`
+
+## ToggleSwitch
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Accent` | colour | The switch's colour when on. |
+| `Content` | text | What a button or check box says. |
+| `IsChecked` | true/false | Ticked, or not. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `ValueChanged`
+
+## Toolbar
+
+*Common*
+
+Has the properties [every control](#every-control) has.
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Items` | text | Its list, comma-separated: Items=Red,Green,Blue. |
+| `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
+| `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
+| `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
+| `DockPanel.Dock` | choice (Left, Top, Right, Bottom) | The side of a DockPanel it docks to. |
+| `Grid.Column` | number | Its column in a Grid, from 0. |
+| `Grid.ColumnSpan` | number | How many Grid columns it spans. |
+| `Grid.Row` | number | Its row in a Grid, from 0. |
+| `Grid.RowSpan` | number | How many Grid rows it spans. |
+
+**Events:** `OnClick`
+
 ## TreeView
 
 *Common*
@@ -617,8 +968,8 @@ Has the properties [every control](#every-control) has.
 | `IsHitTestVisible` | true/false | Takes clicks (false: clicks go through to what's behind). Default `true`. |
 | `Items` | list | Its list, comma-separated: Items=Red,Green,Blue. |
 | `SelectedItem` | text | The chosen item (a DataGrid: its row, as JSON). |
-| `Database` | text | which opened database it asks; empty = the main one |
-| `ItemsSource` | text | a query (or a script) that fills the control: see vml/data.py |
+| `Database` | text | Which opened database it asks; empty = the main one. |
+| `ItemsSource` | text | A query (or a script) that fills the control: see vml/data.py. |
 | `Anchor` | choice (Top,Left, Top,Right, Bottom,Left, Bottom,Right, Top,Left,Right, Bottom,Left,Right, Top,Bottom,Left, Top,Bottom,Right, Top,Bottom,Left,Right) | The Canvas edges it keeps its distance from as the form is resized: anchored to both sides, it stretches. Default `Top,Left`. |
 | `Canvas.Left` | number | Its place on a Canvas: pixels from the left. |
 | `Canvas.Top` | number | Its place on a Canvas: pixels from the top. |
@@ -638,22 +989,27 @@ Has the properties [every control](#every-control) has.
 
 | Property | Kind | What it does |
 |---|---|---|
-| `AppBar` | true/false | Terms · About · version along the foot, with ⚠ when there's a newer one: vml/appbar.py Default `false`. |
-| `LinkPass` | text | put in by Visualised Pro when it saves an app that uses Link: see vml/link.py |
+| `Accent` | colour | The app's colour for selections and highlights (not the computer's) |
+| `TitleBackground` | colour | (the edge's colour if not set) |
+| `TitleBar` | choice (System, Own, None) |  Default `Own`. |
+| `TitleForeground` | colour | (black or white, whichever reads) |
+| `AppBar` | true/false | Terms · About · version along the foot, with ⚠ when there's a newer one: vml/appbar.py. Default `false`. |
+| `LinkPass` | text | Put in by Visualised Pro when it saves an app that uses Link: see vml/link.py. |
 | `Modal` | true/false | Opened as a dialog: the rest of the app waits until it closes. Default `false`. |
 | `PhoneFit` | choice (Fit, None) | On a phone: Fit scales the form to the screen's width; None leaves it at its own size. |
-| `Resizable` | true/false | applied by the engine when shown Default `true`. |
-| `WebFit` | choice (Window, Fill) | as a web page on a phone: scale to the screen's width, or leave alone |
-| `About` | text | a line or two for its About box |
-| `AndroidKey` | text | which signing key it was last exported with: put in by the export |
-| `AndroidPackage` | text | its package name as an Android app, to choose one's own (com.example.myapp) |
-| `Icon` | text | a picture for the app: its icon on a phone, and its window's and tray's here |
-| `Terms` | text | the app bar's Terms link |
+| `Resizable` | true/false | Applied by the engine when shown. Default `true`. |
+| `WebFit` | choice (Window, Fill) | As a web page on a phone: scale to the screen's width, or leave alone. |
+| `WindowState` | choice (Normal, Maximized, Auto, FullScreen) | How it opens on a computer: Auto is maximised on an HD screen or smaller. |
+| `About` | text | A line or two for its About box. |
+| `AndroidKey` | text | Which signing key it was last exported with: put in by the export. |
+| `AndroidPackage` | text | Its package name as an Android app, to choose one's own (com.example.myapp) |
+| `Icon` | text | A picture for the app: its icon on a phone, and its window's and tray's here. |
+| `Terms` | text | The app bar's Terms link. |
 | `Title` | text | The window's title. |
-| `UpdateApk` | text | and of its phone app (an .apk's address) |
-| `UpdateFrom` | text | where the newest copy of this form is (a .vml's address) |
-| `Version` | text | the app's own version; a phone shows it beside the app |
-| `WebAddress` | text | where the app is on the web, if it is: LinkAddress builds on it |
+| `UpdateApk` | text | And of its phone app (an .apk's address) |
+| `UpdateFrom` | text | Where the newest copy of this form is (a .vml's address) |
+| `Version` | text | The app's own version; a phone shows it beside the app,. |
+| `WebAddress` | text | Where the app is on the web, if it is: LinkAddress builds on it. |
 | `MaxHeight` | number | The tallest it can be, in pixels. |
 | `MaxWidth` | number | The widest it can be, in pixels. |
 
